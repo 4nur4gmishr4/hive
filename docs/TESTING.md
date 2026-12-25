@@ -47,3 +47,5 @@ A deployed Cloudflare host with one local slot and one remote browser slot compl
 An independent cross-origin run used a GitHub Pages host with local compute disabled and a Cloudflare-origin worker with four slots. All 48 tiles returned from that worker; 3.00 MB remote payload, 9.00 seconds, zero failed or reassigned tasks.
 
 These are real individual measurements, not a controlled speedup comparison. GitHub Actions also ran the direct-WebRTC remote-only scenario successfully on a normal Linux runner. The first CI run caught an ambiguous history selector when a completed checkpoint was momentarily present; the stored history and recoverable checkpoints are now separated and the focused local regression test passed. Physical-device testing is still outstanding.
+
+The regression patch passed the complete GitHub Actions CI run, including the direct-WebRTC scenario, and both public deployments were updated. [CI result](https://github.com/4nur4gmishr4/hive/actions/runs/51771283810) · [Pages release](https://github.com/4nur4gmishr4/hive/actions/runs/51771333394).
