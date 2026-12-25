@@ -1,0 +1,32 @@
+# Deployment
+
+## Local
+
+```sh
+npm ci
+npm run signal
+npm run dev
+```
+
+For same-LAN testing, run the server with `HOST=0.0.0.0 ALLOWED_ORIGINS=http://HOST_IP:5173 npm run signal`, then `npm run dev -- --host 0.0.0.0`. Set the host signaling endpoint to `ws://HOST_IP:8787`; replace HOST_IP with your private LAN IP. Both devices must reach the host. Do not expose this development service to the public Internet.
+
+## Cloudflare Worker
+
+The Worker serves the built frontend and a hibernating SQLite-backed Durable Object signaling relay. No result data passes through the relay. A Free account is sufficient within its limits; do not upgrade without checking cost.
+
+```sh
+npm run build
+npx wrangler dev
+# Only after reviewing local tests and confirming the account:
+npx wrangler deploy
+```
+
+The same-origin `/signal` WebSocket is selected automatically on the workers.dev host. Keep the allowed-origin list limited to the actual static frontend(s).
+
+## GitHub Pages
+
+Enable GitHub Actions as the Pages source. Set repository variable `VITE_SIGNAL_URL` to the deployed Worker’s public `wss://…/signal` endpoint. Run the manual Publish Pages workflow. No deployment happens from the CI workflow.
+
+## Connectivity
+
+WebRTC host candidates work on many LANs. Cross-network connections may need a reachable STUN server; strict NAT or firewalls may require TURN relay infrastructure. HIVE does not provision TURN or guarantee every network path. Configure STUN explicitly, or keep it empty for LAN testing.
