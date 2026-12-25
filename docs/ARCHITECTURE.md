@@ -1,6 +1,6 @@
 # Architecture
 
-HIVE runs the coordinator in the host browser. The relay carries only connection metadata; task results travel over an ordered WebRTC DataChannel. Each device runs a bounded pool of dedicated Web Workers.
+HIVE runs the coordinator in the host browser. Direct mode uses the relay only for connection metadata; task results travel over an ordered WebRTC DataChannel. Explicit relay mode forwards bounded task frames when ICE is unavailable. Each device runs a bounded pool of dedicated Web Workers.
 
 ```mermaid
 sequenceDiagram
@@ -33,7 +33,7 @@ stateDiagram-v2
   Validated --> [*]
 ```
 
-A lease is scoped to job ID, task ID, worker ID and attempt. A late result cannot overwrite a newer assignment. A failed task is retried up to four attempts. Completed results stay in memory while the job runs; completed metadata goes to IndexedDB.
+A lease is scoped to job ID, task ID, worker ID and attempt. A late result cannot overwrite a newer assignment. A failed task is retried up to four attempts. Validated results are checkpointed in IndexedDB while a job runs. Resuming reconstructs validated results and schedules missing tasks after new devices connect. Completed metadata goes to history; finished checkpoints are cleared.
 
 ## Scheduling
 

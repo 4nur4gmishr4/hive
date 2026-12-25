@@ -12,7 +12,7 @@ For same-LAN testing, run the server with `HOST=0.0.0.0 ALLOWED_ORIGINS=http://H
 
 ## Cloudflare Worker
 
-The Worker serves the built frontend and a hibernating SQLite-backed Durable Object signaling relay. No result data passes through the relay. A Free account is sufficient within its limits; do not upgrade without checking cost.
+The Worker serves the built frontend and a hibernating SQLite-backed Durable Object signaling relay. Direct mode does not pass result data through the relay; optional relay mode does. A Free account is sufficient within its limits; do not upgrade without checking cost.
 
 ```sh
 npm run build
@@ -30,3 +30,7 @@ Enable GitHub Actions as the Pages source. Set repository variable `VITE_SIGNAL_
 ## Connectivity
 
 WebRTC host candidates work on many LANs. Cross-network connections may need a reachable STUN server; strict NAT or firewalls may require TURN relay infrastructure. HIVE does not provision TURN or guarantee every network path. Configure STUN explicitly, or keep it empty for LAN testing.
+
+If ICE cannot connect, both invite and worker must opt into relay mode. Results travel through the relay under message, connection and transfer limits. Prefer direct mode for large jobs. Relay mode requires an available signaling service throughout the run.
+
+Manual SDP exchange without a signaling service is a possible future fallback; the maintained release uses the bundled local WebSocket service or the Cloudflare relay. Both static hosting and Cloudflare Workers are request-driven; no periodic keep-alive cron is needed.

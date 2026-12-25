@@ -20,16 +20,16 @@ Open http://127.0.0.1:5173. Host a cluster, enable CPU contribution, and run a w
 
 ## What's inside
 
-| Engine | Implementation | Output |
-|---|---|---|
-| Mandelbrot | Rust/WASM or TypeScript, tiled | Progressive image, PNG |
-| Monte Carlo π | Seeded Rust/WASM or TypeScript | Estimate, convergence, JSON |
-| Prime sieve | Segmented TypeScript sieve | Count, CSV |
-| Matrix product | Seeded block multiplication | Checksum, CSV |
+| Engine         | Implementation                 | Output                      |
+| -------------- | ------------------------------ | --------------------------- |
+| Mandelbrot     | Rust/WASM or TypeScript, tiled | Progressive image, PNG      |
+| Monte Carlo π  | Seeded Rust/WASM or TypeScript | Estimate, convergence, JSON |
+| Prime sieve    | Segmented TypeScript sieve     | Count, CSV                  |
+| Matrix product | Seeded block multiplication    | Checksum, CSV               |
 
 Svelte 5, TypeScript, Vite, native CSS, IBM Plex Sans/Mono, custom SVG icons, Canvas, Web Workers, WebRTC, WebSocket signaling, IndexedDB. Dark and light themes.
 
-Round robin, measured-capacity weighting, and dynamic pull scheduling. Leases, heartbeat monitoring, retries, duplicate rejection, bounded result validation, performance reports, and explicit worker consent.
+Round robin, measured-capacity weighting, and dynamic pull scheduling. Leases, heartbeat monitoring, retries, duplicate rejection, bounded result validation, performance reports, recoverable local checkpoints, and explicit worker consent.
 
 ## How it fits together
 
@@ -59,8 +59,9 @@ npx playwright install chromium
 npm run test:e2e
 ```
 
-Rust toolchain is optional to *run* HIVE. The compiled kernel is bundled with the source. To rebuild it: `rustup target add wasm32-unknown-unknown && ./scripts/build-wasm.sh`.
+Rust toolchain is optional to _run_ HIVE. The compiled kernel is bundled with the source. To rebuild it: `rustup target add wasm32-unknown-unknown && ./scripts/build-wasm.sh`.
 
+- [Project report and demo plan](docs/PROJECT.md)
 - [Architecture and protocol](docs/ARCHITECTURE.md)
 - [Benchmark method and limits](docs/BENCHMARKS.md)
 - [Deployment and networking](docs/DEPLOYMENT.md)
