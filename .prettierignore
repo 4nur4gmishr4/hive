@@ -1,0 +1,9 @@
+dist
+node_modules
+wasm/target
+*.wasm
+package-lock.json
+test-results
+playwright-report
+*.log
+.wrangler
