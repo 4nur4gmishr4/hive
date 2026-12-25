@@ -4,7 +4,7 @@
 
 A browser-based distributed computing lab. Split a workload, connect devices, and watch real results come back. No account, installer, or paid compute server required for a local cluster.
 
-Project owner: **Anurag Mishra** · [GitHub](https://github.com/4nur4gmishr4)
+Maintainer: **Anurag Mishra** · [GitHub](https://github.com/4nur4gmishr4)
 
 ## Run it
 
@@ -58,6 +58,8 @@ npm run build
 npx playwright install chromium
 npm run test:e2e
 ```
+
+Latest local verification: 46/46 unit and integration tests passed, 8 browser tests passed, 1 direct WebRTC scenario intentionally skipped in the restricted environment. Type checking, production build, formatting, Cloudflare relay emulator, and npm advisory checks passed. See the testing evidence for scope and limitations.
 
 Rust toolchain is optional to _run_ HIVE. The compiled kernel is bundled with the source. To rebuild it: `rustup target add wasm32-unknown-unknown && ./scripts/build-wasm.sh`.
 

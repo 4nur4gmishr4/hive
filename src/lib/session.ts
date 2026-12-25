@@ -348,6 +348,7 @@ export class WorkerSession {
     dc.onclose = () => this.lost('Data channel closed');
   }
   private control(c: Control) {
+    if (this.closed) return;
     if (c.type === 'WELCOME') {
       this.patch({ status: 'Ready' });
       return;
@@ -362,6 +363,7 @@ export class WorkerSession {
     }
     if (c.type === 'TASK_CANCEL') {
       const key = c.taskId + ':' + c.attempt;
+      if (!this.active.has(key)) return;
       this.cancelled.add(key);
       this.pool?.cancel(key);
       this.active.delete(key);
@@ -374,7 +376,8 @@ export class WorkerSession {
       !this.pool ||
       this.state.paused ||
       this.active.size >= this.state.slots ||
-      this.active.has(key)
+      this.active.has(key) ||
+      this.cancelled.has(key)
     ) {
       try {
         this.wire?.send({
@@ -403,6 +406,7 @@ export class WorkerSession {
           },
           r.buffer,
         );
+        if (this.closed || this.cancelled.has(key)) return;
         this.active.delete(key);
         this.patch({
           completed: this.state.completed + 1,
@@ -454,6 +458,7 @@ export class WorkerSession {
     clearTimeout(this.connectTimer);
     this.pool?.close();
     this.active.clear();
+    this.cancelled.clear();
     this.peer?.close();
     this.relay?.close();
     this.signaler?.close();
