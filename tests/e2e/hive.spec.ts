@@ -76,11 +76,15 @@ test('local fractal renders and exports PNG; history is persisted', async ({ pag
   await page.evaluate(() => window.scrollTo(0, 0));
   await page.screenshot({ path: 'test-results/host-fractal.png', fullPage: true });
   await page.getByRole('button', { name: 'History', exact: true }).click();
-  await expect(page.getByText('Mandelbrot', { exact: true })).toBeVisible();
+  await expect(
+    page.getByTestId('history-table').getByText('Mandelbrot', { exact: true }),
+  ).toBeVisible();
   await page.reload();
   await host(page);
   await page.getByRole('button', { name: 'History', exact: true }).click();
-  await expect(page.getByText('Mandelbrot', { exact: true })).toBeVisible();
+  await expect(
+    page.getByTestId('history-table').getByText('Mandelbrot', { exact: true }),
+  ).toBeVisible();
 });
 test('all other workloads give real output and export; task inspector works', async ({ page }) => {
   await host(page);

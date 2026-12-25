@@ -199,7 +199,12 @@
   });
   async function refreshHistory() {
     try {
-      [records, savedCheckpoints] = await Promise.all([history(), checkpoints()]);
+      const [stored, recoverable] = await Promise.all([history(), checkpoints()]);
+      records = stored;
+      savedCheckpoints = recoverable.filter(
+        (checkpoint) =>
+          !stored.some((row) => row.id === checkpoint.id && row.status === 'completed'),
+      );
     } catch {
       /* persistence unavailable */
     }
@@ -997,7 +1002,7 @@
             </button>
           </div>
           <div class="table-scroll">
-            <table>
+            <table data-testid="history-table">
               <thead>
                 <tr>
                   <th>Workload</th><th>State</th><th>Started</th><th>Devices</th><th>

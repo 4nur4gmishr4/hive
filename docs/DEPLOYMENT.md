@@ -34,3 +34,11 @@ WebRTC host candidates work on many LANs. Cross-network connections may need a r
 If ICE cannot connect, both invite and worker must opt into relay mode. Results travel through the relay under message, connection and transfer limits. Prefer direct mode for large jobs. Relay mode requires an available signaling service throughout the run.
 
 Manual SDP exchange without a signaling service is a possible future fallback; the maintained release uses the bundled local WebSocket service or the Cloudflare relay. Both static hosting and Cloudflare Workers are request-driven; no periodic keep-alive cron is needed.
+
+## Live release
+
+- GitHub Pages: https://4nur4gmishr4.github.io/hive/
+- Cloudflare: https://hive.vyrkyr.workers.dev/
+- Shared signaling endpoint: `wss://hive.vyrkyr.workers.dev/signal`
+
+For a quick internet demo, select **Relay mode for restricted networks** before creating the cluster, open the generated invitation on another browser/device, and approve compute participation. Both frontend origins were verified against the same relay. Direct WebRTC is available when the endpoints can negotiate a path.

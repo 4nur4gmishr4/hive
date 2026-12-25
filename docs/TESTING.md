@@ -34,3 +34,16 @@ npm run test:cloud
 npm run format:check
 npm audit
 ```
+
+## Hosted verification
+
+Both deployments are live and use the same Cloudflare signaling service:
+
+- https://4nur4gmishr4.github.io/hive/
+- https://hive.vyrkyr.workers.dev/
+
+A deployed Cloudflare host with one local slot and one remote browser slot completed the default 1024 × 768 Mandelbrot job: 48/48 validated tiles, 1.64 seconds, 3.00 MB output, 320 KB remote results. The worker returned five tiles.
+
+An independent cross-origin run used a GitHub Pages host with local compute disabled and a Cloudflare-origin worker with four slots. All 48 tiles returned from that worker; 3.00 MB remote payload, 9.00 seconds, zero failed or reassigned tasks.
+
+These are real individual measurements, not a controlled speedup comparison. GitHub Actions also ran the direct-WebRTC remote-only scenario successfully on a normal Linux runner. The first CI run caught an ambiguous history selector when a completed checkpoint was momentarily present; the stored history and recoverable checkpoints are now separated and the focused local regression test passed. Physical-device testing is still outstanding.
