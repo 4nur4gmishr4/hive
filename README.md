@@ -70,3 +70,5 @@ Rust toolchain is optional to _run_ HIVE. The compiled kernel is bundled with th
 - [Deployment and networking](docs/DEPLOYMENT.md)
 - [Security and privacy](docs/SECURITY.md)
 - [Testing evidence](docs/TESTING.md)
+
+[Release status and verified versions](docs/RELEASE-STATUS.md)
